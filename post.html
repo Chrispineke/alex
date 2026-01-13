@@ -1,0 +1,33 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog Post</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="post-content"></main>
+
+<script>
+const posts = [
+    { id: 1, title: "My First Blog Post", content: "This is the full content of my first blog post." },
+    { id: 2, title: "Why I Love Blogging", content: "Here is why blogging is awesome..." }
+];
+
+const params = new URLSearchParams(window.location.search);
+const postId = parseInt(params.get("id"));
+
+const post = posts.find(p => p.id === postId);
+
+document.getElementById("post-content").innerHTML = `
+    <div class="post">
+        <h2>${post.title}</h2>
+        <p>${post.content}</p>
+        <a href="index.html">← Back</a>
+    </div>
+`;
+</script>
+
+</body>
+</html>
